@@ -1,0 +1,2 @@
+.App { min-height: 100vh; }
+.App nav { position: sticky; top: 0; background: rgba(11,16,32,0.7); backdrop-filter: blur(8px); border-bottom: 1px solid #242b42; }

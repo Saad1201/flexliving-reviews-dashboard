@@ -1,0 +1,114 @@
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #3b82f6;
+  --primary-weak: rgba(59,130,246,0.12);
+  --border: #e5e7eb;
+  --ring: rgba(59,130,246,0.25);
+  --accent: #8b5cf6;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+/* Dark mode tokens */
+.theme-dark {
+  --bg: #0b1020;
+  --surface: #0f1426;
+  --text: #e7ebf3;
+  --muted: #9aa3b2;
+  --primary: #6ea8fe;
+  --primary-weak: rgba(110,168,254,0.14);
+  --border: #242b42;
+  --ring: rgba(110,168,254,0.24);
+  --accent: #7c5cff;
+  --success: #3fdc82;
+  --warning: #ffbe5b;
+}
+
+* { box-sizing: border-box; }
+/* Smooth theme transitions */
+* { transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, Apple Color Emoji, Segoe UI Emoji;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle dark backdrop glow */
+.theme-dark body {
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(124,92,255,0.09), transparent),
+              radial-gradient(1000px 700px at 120% 10%, rgba(110,168,254,0.08), transparent),
+              var(--bg);
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 28px; }
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 4px 16px rgba(17,24,39,0.06);
+}
+
+.input, .select {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+}
+.input:focus, .select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--ring); }
+.theme-dark .input, .theme-dark .select { background: #0f1426; }
+
+.grid { display: grid; gap: 18px; }
+.grid.responsive { grid-template-columns: repeat(1, minmax(0,1fr)); }
+@media (min-width: 768px) { .grid.responsive { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1100px) { .grid.responsive { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(17,24,39,0.06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover {
+  transform: translateY(-1px);
+  border-color: #d1d5db;
+  box-shadow: 0 10px 28px rgba(17,24,39,0.08);
+}
+.theme-dark .card { box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+.theme-dark .card:hover { border-color: rgba(110,168,254,0.35); box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+
+.card-header { display: flex; justify-content: space-between; align-items: baseline; }
+.subtle { color: var(--muted); }
+.chip { background: #f3f4f6; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: #374151; }
+.theme-dark .chip { background: #0f1426; color: #c7d2fe; }
+
+.reviews { display: grid; gap: 12px; }
+.review { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #ffffff; transition: border-color .18s ease, box-shadow .18s ease; box-shadow: 0 2px 10px rgba(17,24,39,0.04); }
+.review:hover { border-color: #d1d5db; box-shadow: 0 6px 16px rgba(17,24,39,0.07); }
+.theme-dark .review { background: #0f1426; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
+.theme-dark .review:hover { border-color: rgba(110,168,254,0.3); box-shadow: 0 10px 28px rgba(0,0,0,0.45); }
+
+.review-top { display: flex; justify-content: space-between; align-items: center; }
+.review-meta { color: var(--muted); font-size: 12px; }
+
+.pill { background: var(--primary-weak); color: var(--primary); border: 1px solid #dbeafe; padding: 3px 8px; border-radius: 999px; font-size: 12px; }
